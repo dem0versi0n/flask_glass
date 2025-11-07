@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-size: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: sans-serif;
+    }
+
+    .navbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .content {
+        margin-top: 50px;
+        opacity: 1;
+        transition: opacity 0.3s ease-in-out;
+        max-width: 800px;
+        width: 90%;
+        text-align: center;
+    }
+
+    /* Адаптив для телефонов */
+    @media (max-width: 600px) {
+        body {
+            font-size: 1.5rem;
+        }
+        .navbar {
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 5px;
+        }
+        .content {
+            margin-top: 20px;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Главная</a>
+        <a href="/about">О нас</a>
+        <a href="/services">Услуги</a>
+        <a href="/contact">Контакты</a>
+        <a href="/help">Помощь</a>
+    </div>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+
+<script>
+const contentDiv = document.querySelector('.content');
+const links = document.querySelectorAll('.navbar a');
+
+links.forEach(link => {
+    link.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const url = link.href;
+
+        // fade-out контента
+        contentDiv.style.opacity = 0;
+        await new Promise(r => setTimeout(r, 300));
+
+        // загружаем новый контент через fetch
+        const res = await fetch(url);
+        const html = await res.text();
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(html, 'text/html');
+        contentDiv.innerHTML = doc.querySelector('.content').innerHTML;
+
+        // fade-in
+        contentDiv.style.opacity = 1;
+
+        // обновляем URL
+        window.history.pushState({}, '', url);
+    });
+});
+
+// поддержка back/forward
+window.addEventListener('popstate', async () => {
+    const res = await fetch(location.href);
+    const html = await res.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    contentDiv.innerHTML = doc.querySelector('.content').innerHTML;
+});
+</script>
+</body>
+</html>

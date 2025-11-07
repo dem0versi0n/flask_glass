@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Контакты{% endblock %}
+{% block content %}
+<div class="glass-container">
+    <h1>Контакты</h1>
+    <p>Есть вопросы, желаете воспользоваться нашими услугами либо хотите оценить нас, заполните форму ниже</p>
+    <form>
+        <input type="text" placeholder="Имя"><br><br>
+        <input type="email" placeholder="Email"><br><br>
+        <textarea placeholder="Ваше сообщение" rows="4" cols="40"></textarea><br><br>
+        <button type="submit">Отправить</button>
+    </form>
+    <button class="glass-btn">Узнать больше</button>
+</div>
+{% endblock %}

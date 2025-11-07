@@ -1,0 +1,113 @@
+/* ===== Глобальные стили ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    background: url("https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1920&q=80") no-repeat center center fixed;
+    background-size: cover;
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ===== Эффект стекла для всего содержимого ===== */
+.main-glass {
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    margin: 80px auto;
+    width: 90%;
+    max-width: 1100px;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== Навбар ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 18px 0;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+}
+
+.navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* ===== Кнопки стеклянные ===== */
+.glass-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 20px rgba(255,255,255,0.15);
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    transform: translateY(-3px);
+}
+
+/* ===== Плавное появление ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* ===== Эффект свечения за курсором ===== */
+body::after {
+    content: "";
+    position: fixed;
+    top: var(--y);
+    left: var(--x);
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 80%);
+    transform: translate(-50%, -50%);
+    transition: top 0.1s ease, left 0.1s ease;
+    z-index: 0;
+}
